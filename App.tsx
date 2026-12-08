@@ -1097,10 +1097,26 @@ const App: React.FC = () => {
 
   const canSubmit = (playerInput || "").trim().split(/\s+/).filter((w) => w.length > 0).length >= 3;
 
-  const addPlayer = (name: string) => {
-    const cleanName = (name || "").trim();
-    if (!cleanName || gameState.activePlayers.includes(cleanName)) return;
-    setGameState((prev) => ({ ...prev, activePlayers: [...prev.activePlayers, cleanName] }));
+const addPlayer = (name: string) => {
+    const cleanName = (name || "").trim().replace(/\s+/g, " ");
+
+    if (cleanName.split(" ").filter(Boolean).length < 2) {
+      alert("Informe seu nome e sobrenome para continuar.");
+      return;
+    }
+
+    if (gameState.activePlayers.some(
+      player => player.toLowerCase() === cleanName.toLowerCase()
+    )) {
+      alert("Este especialista já foi cadastrado nesta sessão.");
+      return;
+    }
+
+    setGameState((prev) => ({
+      ...prev,
+      activePlayers: [...prev.activePlayers, cleanName]
+    }));
+
     setNewPlayerName("");
   };
 
