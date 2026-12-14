@@ -7,6 +7,7 @@ import { scientificSearch, SearchResult } from "./src/services/scientificSearchS
 import { ReferenceList, DisplayReference } from "./src/components/ReferenceList";
 import { readStoredArray, writeStored } from "./src/services/browserStorage";
 import { addRoundToRanking, RankingEntry } from "./src/services/ranking";
+import { createRankingSession } from "./src/services/nexusRankingService";
 
 interface ExtendedActionRecord extends ActionRecord {
   references?: string[];
@@ -1120,13 +1121,24 @@ const addPlayer = (name: string) => {
     setNewPlayerName("");
   };
 
-  const startGame = () => {
-    if (gameState.activePlayers.length < 1) {
-      alert("Identifique o Especialista.");
-      return;
-    }
-    setGameState((prev) => ({ ...prev, phase: GamePhase.CORE_GAME }));
-  };
+ const rankingSession = useRef<Promise<string | null> | null>(null);
+
+const startGame = () => {
+  if (gameState.activePlayers.length < 1) {
+    alert("Identifique o Especialista.");
+    return;
+  }
+
+  rankingSession.current = createRankingSession([...gameState.activePlayers])
+    .then((data) =>
+      typeof data.session_token === "string"
+        ? data.session_token
+        : null
+    )
+    .catch(() => null);
+
+  setGameState((prev) => ({ ...prev, phase: GamePhase.CORE_GAME }));
+};
 
   const handleAreaSelect = async (area: ResearchArea) => {
     if (busy.current) return;
