@@ -7,7 +7,10 @@ import { scientificSearch, SearchResult } from "./src/services/scientificSearchS
 import { ReferenceList, DisplayReference } from "./src/components/ReferenceList";
 import { readStoredArray, writeStored } from "./src/services/browserStorage";
 import { addRoundToRanking, RankingEntry } from "./src/services/ranking";
-import { createRankingSession } from "./src/services/nexusRankingService";
+import {
+    createRankingSession,
+    startSelectedRankingRound
+} from "./src/services/nexusRankingService";
 
 interface ExtendedActionRecord extends ActionRecord {
   references?: string[];
@@ -1122,7 +1125,11 @@ const addPlayer = (name: string) => {
   };
 
  const rankingSession = useRef<Promise<string | null> | null>(null);
-
+const rankingRound = useRef<Promise<{
+    sessionToken: string;
+    roundId: string;
+} | null> | null>(null);
+  
 const startGame = () => {
   if (gameState.activePlayers.length < 1) {
     alert("Identifique o Especialista.");
@@ -1154,7 +1161,26 @@ const startGame = () => {
       description: challengeData.description,
       requiredArea: area,
     });
+rankingRound.current = Promise.resolve(rankingSession.current)
+    .then(async (sessionToken) => {
+        if (!sessionToken) return null;
 
+        const data = await startSelectedRankingRound(
+            sessionToken,
+            area,
+            challengeData.title,
+            challengeData.description
+        );
+
+        if (typeof data.round_id !== "string") return null;
+
+        return {
+            sessionToken,
+            roundId: data.round_id
+        };
+    })
+    .catch(() => null);
+    
     setLoading(false);
     busy.current = false;
   };
