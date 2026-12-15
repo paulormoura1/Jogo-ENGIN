@@ -9,7 +9,8 @@ import { readStoredArray, writeStored } from "./src/services/browserStorage";
 import { addRoundToRanking, RankingEntry } from "./src/services/ranking";
 import {
     createRankingSession,
-    startSelectedRankingRound
+    startSelectedRankingRound,
+    finalizeRankingRound
 } from "./src/services/nexusRankingService";
 
 interface ExtendedActionRecord extends ActionRecord {
@@ -1313,7 +1314,23 @@ if (localScore >= correctThreshold) {
       setLastRecord(record);
       setGameState(previous => ({ ...previous, report: [record, ...previous.report] }));
       setRanking(previous => addRoundToRanking(previous, record.executors, record.area, record.pointsEarned));
+const submittedProposal = playerInput;
+const submittedRankingRound = rankingRound.current;
 
+void Promise.resolve(submittedRankingRound)
+    .then(async (round) => {
+        if (!round) return;
+
+        await finalizeRankingRound(
+            round.sessionToken,
+            round.roundId,
+            submittedProposal
+        );
+    })
+    .catch(() => {
+        console.warn("Registro privado da rodada indisponível.");
+    });
+        
       setFeedback({
         verdict: feedbackData.verdict,
         explanation: combinedExplanation,
