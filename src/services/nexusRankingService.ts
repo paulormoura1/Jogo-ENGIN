@@ -62,3 +62,17 @@ export function finalizeRankingRound(
     proposal,
   });
 }
+export function startSelectedRankingRound(
+    sessionToken: string,
+    area: ResearchArea,
+    title: string,
+    description: string
+) {
+    return requestRanking({
+        mode: "start_selected_round",
+        session_token: sessionToken,
+        area,
+        title,
+        description,
+    });
+}
