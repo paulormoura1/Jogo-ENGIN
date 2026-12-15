@@ -1376,8 +1376,8 @@ void Promise.resolve(submittedRankingRound)
             <span className="font-orbitron font-bold text-white text-lg">N</span>
           </div>
           <div className="text-center sm:text-left">
-            <h1 className="font-orbitron text-lg md:text-xl font-bold tracking-widest text-blue-400">NEXUS ENGIN</h1>
-            <p className="text-sm md:text-base text-slate-200/90 font-mono uppercase">Memória Coletiva UFSC</p>
+          <h1 className="font-orbitron text-lg md:text-xl font-bold tracking-widest text-blue-400">NEXUS DE CRISE</h1>
+           <p className="text-sm md:text-base text-slate-200/90 font-mono uppercase">Memória Coletiva</p>
           </div>
         </div>
 
