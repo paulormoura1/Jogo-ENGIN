@@ -1539,6 +1539,74 @@ void Promise.resolve(submittedRankingRound)
                   >
                     INICIAR OPERAÇÃO
                   </button>
+                    <div className="mt-8 w-full border-t border-blue-900/40 pt-6 text-left">
+  <h3 className="font-orbitron text-sm text-blue-400 mb-4">
+    CONHEÇA O NEXUS
+  </h3>
+
+  <h4 className="text-sm font-semibold text-blue-300 mb-2">
+    Finalidade do jogo
+  </h4>
+  <p className="text-sm text-slate-400 leading-relaxed mb-4">
+    Mobilizar conhecimentos científicos para analisar
+    desafios organizacionais e propor estratégias de
+    intervenção.
+  </p>
+
+  <h4 className="text-sm font-semibold text-blue-300 mb-2">
+    O que você poderá desenvolver?
+  </h4>
+  <p className="text-sm text-slate-400 leading-relaxed mb-6">
+    Pensamento crítico, pensamento sistêmico, capacidade
+    de análise, tomada de decisão e aplicação do
+    conhecimento científico na resolução de problemas.
+  </p>
+
+  <h4 className="font-orbitron text-xs text-blue-400 mb-3">
+    SISTEMA DE PONTUAÇÃO
+  </h4>
+
+  <div className="grid grid-cols-3 gap-2 text-center">
+    <div className="bg-slate-900/60 border border-blue-900/30 rounded-xl p-3">
+      <div className="text-2xl font-bold text-red-400">0</div>
+      <div className="text-xs text-slate-400">pontos</div>
+      <div className="text-xs text-slate-300 mt-2">
+        Incorreta
+      </div>
+    </div>
+
+    <div className="bg-slate-900/60 border border-blue-900/30 rounded-xl p-3">
+      <div className="text-2xl font-bold text-yellow-400">5</div>
+      <div className="text-xs text-slate-400">pontos</div>
+      <div className="text-xs text-slate-300 mt-2">
+        Parcialmente correta
+      </div>
+    </div>
+
+    <div className="bg-slate-900/60 border border-blue-900/30 rounded-xl p-3">
+      <div className="text-2xl font-bold text-green-400">10</div>
+      <div className="text-xs text-slate-400">pontos</div>
+      <div className="text-xs text-slate-300 mt-2">
+        Correta
+      </div>
+    </div>
+  </div>
+
+  <div className="grid grid-cols-2 gap-3 mt-5 pt-4 border-t border-blue-900/40 text-center">
+    <div>
+      <div className="text-xl font-bold text-blue-400">116</div>
+      <div className="text-xs text-slate-400">
+        Desafios contextualizados
+      </div>
+    </div>
+    <div>
+      <div className="text-xl font-bold text-blue-400">∞</div>
+      <div className="text-xs text-slate-400">
+        Rodadas ilimitadas
+      </div>
+    </div>
+  </div>
+</div>
                 </div>
               )}
 
