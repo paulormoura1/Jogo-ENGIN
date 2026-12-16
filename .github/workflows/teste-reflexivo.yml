@@ -1,0 +1,41 @@
+name: Teste Experimental - NEXUS
+
+on:
+  push:
+    branches:
+      - teste-direcionamento-reflexivo
+
+permissions:
+  contents: read
+
+jobs:
+  validation:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install
+        run: npm ci --legacy-peer-deps
+
+      - name: Verify types
+        run: npm run typecheck
+
+      - name: Test
+        run: npm test
+
+      - name: Build
+        run: npm run build
+        env:
+          VITE_DISABLE_GEMINI: "true"
+          VITE_STATIC_REFERENCES: "true"
