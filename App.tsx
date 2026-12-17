@@ -1085,6 +1085,7 @@ const App: React.FC = () => {
     recommendedSources?: DisplayReference[];
     pointsEarned?: number;
     referenceNotice?: string;
+    reflectiveGuidance?: string;
   } | null>(null);
 
   const [newPlayerName, setNewPlayerName] = useState("");
