@@ -13,7 +13,7 @@ import {
     finalizeRankingRound
 } from "./src/services/nexusRankingService";
 import { generateReflectiveGuidance } from "./src/services/reflectiveGuidanceService";
-
+const ENABLE_REFLECTIVE_FEEDBACK = false;
 interface ExtendedActionRecord extends ActionRecord {
   references?: string[];
   sourceType?: string;
@@ -1345,11 +1345,13 @@ void Promise.resolve(submittedRankingRound)
         referenceNotice: research.notice,
         usedSources: usedMapped,
         recommendedSources: dedupedRecommended,
-          reflectiveGuidance: generateReflectiveGuidance({
-    challenge: currentChallenge,
-    points: pointsEarned,
-    evaluationSucceeded
-}) ?? undefined,
+      reflectiveGuidance: ENABLE_REFLECTIVE_FEEDBACK
+  ? generateReflectiveGuidance({
+      challenge: currentChallenge,
+      points: pointsEarned,
+      evaluationSucceeded
+    }) ?? undefined
+  : undefined,
       });
 
     } catch (err) {
@@ -1664,7 +1666,7 @@ void Promise.resolve(submittedRankingRound)
                           </p>
 
                           <p className="text-[10px] md:text-xs text-blue-50 leading-relaxed mb-4">{feedback.explanation}</p>
-                          {feedback.reflectiveGuidance && (
+                         {ENABLE_REFLECTIVE_FEEDBACK && feedback.reflectiveGuidance && (
                          <div className="mb-4 p-4 rounded-xl border border-blue-500/30 bg-blue-500/5">
                         <h5 className="font-orbitron text-xs text-blue-400 mb-3">
                       Direcionamento científico para reflexão
