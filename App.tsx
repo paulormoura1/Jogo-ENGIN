@@ -12,6 +12,7 @@ import {
     startSelectedRankingRound,
     finalizeRankingRound
 } from "./src/services/nexusRankingService";
+import { generateReflectiveGuidance } from "./src/services/reflectiveGuidanceService";
 
 interface ExtendedActionRecord extends ActionRecord {
   references?: string[];
