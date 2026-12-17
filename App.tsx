@@ -1214,6 +1214,9 @@ rankingRound.current = Promise.resolve(rankingSession.current)
         console.error("[LOCAL_EVAL] evaluateProposalWithSources falhou:", e);
         localEval = { usedSources: [], recommendedSources: [] };
       }
+        const evaluationSucceeded =
+    typeof localEval.score === "number" &&
+    Number.isFinite(localEval.score);
      const localScore = Number(
   area === ResearchArea.GOVERNANCE_KNOWLEDGE
     ? localEval?.normalizedScore ?? localEval?.score ?? 0
