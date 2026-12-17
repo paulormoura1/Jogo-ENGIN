@@ -1345,6 +1345,11 @@ void Promise.resolve(submittedRankingRound)
         referenceNotice: research.notice,
         usedSources: usedMapped,
         recommendedSources: dedupedRecommended,
+          reflectiveGuidance: generateReflectiveGuidance({
+    challenge: currentChallenge,
+    points: pointsEarned,
+    evaluationSucceeded
+}) ?? undefined,
       });
 
     } catch (err) {
