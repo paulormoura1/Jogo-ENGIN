@@ -9,6 +9,7 @@ const ANON_KEY =
 async function requestRanking(
   payload: Record<string, unknown>
 ): Promise<Record<string, unknown>> {
+    throw new Error("Ranking desativado no ambiente experimental.");
   const response = await fetch(ENDPOINT, {
     method: "POST",
     headers: {
